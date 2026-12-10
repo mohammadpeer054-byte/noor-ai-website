@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Noor AI — आपका AI साथी</title>
+<style>
+:root{--bg:#0b1020;--panel:#141b30;--panel2:#1b2540;--line:#2b3858;--txt:#f5f7ff;--muted:#aab5d0;--a:#b69cff;--b:#6ee7f2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#35265f 0,transparent 42%),var(--bg);color:var(--txt);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:750;background:linear-gradient(100deg,var(--a),var(--b));color:#101528}
+button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+header{position:sticky;top:0;z-index:3;background:#0b1020ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:22px;font-weight:900;letter-spacing:.3px}.logo b{color:var(--b)}.navright{display:flex;gap:8px;align-items:center}
+main{max-width:1120px;margin:auto;padding:26px 18px 65px}.hero{padding:35px 0 25px}.pill{display:inline-block;color:var(--b);border:1px solid #42617b;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(35px,7vw,62px);line-height:1.05;margin:15px 0}.shine{background:linear-gradient(90deg,#c7b5ff,#70e8f2);color:transparent;background-clip:text}.hero p{max-width:670px;color:var(--muted);font-size:17px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 32px}.stat,.card,.panel{background:linear-gradient(145deg,var(--panel),#10172a);border:1px solid var(--line);border-radius:17px;padding:17px}.stat strong{font-size:21px;display:block}.stat span,.muted{color:var(--muted);font-size:13px}
+.section{margin-top:30px}.sectitle{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:13px}.sectitle h2{font-size:23px;margin:0}.sectitle small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card .ico{font-size:26px}.card h3{margin:8px 0 4px}.card p{margin:0;color:var(--muted);font-size:13px}.agentno{font-size:11px;color:var(--b);font-weight:800;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel h3{margin:0 0 12px}.messages{height:230px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:5px 0 12px}.msg{background:var(--panel2);border:1px solid var(--line);padding:10px 12px;border-radius:13px;max-width:88%;font-size:14px}.msg.me{align-self:flex-end;background:#403568}.send{display:flex;gap:8px}.send input,.field{width:100%;min-width:0;background:#0c1325;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);text-align:left;font-weight:600}
+.notice{border:1px solid #655b8b;background:#211d37;color:#ddd5ff;padding:13px;border-radius:12px;font-size:13px;margin-top:13px}
+.price{font-size:26px;font-weight:900;margin:10px 0}.list{padding-left:19px;color:var(--muted);font-size:13px}.admin{display:none}.admin.show{display:block}
+footer{border-top:1px solid var(--line);text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:17px}.navright button{padding:9px 10px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="logo">✦ Noor <b>AI</b></div><div class="navright"><span class="muted">आपका AI workspace</span><button class="ghost" id="adminBtn">Admin Demo</button></div></div></header>
+<main>
+<section class="hero"><span class="pill">YOUR PERSONAL AI WORKSPACE</span><h1>आपके विचारों को<br><span class="shine">AI की ताकत।</span></h1><p>Noor AI में चैट, क्रिएटिव आइडिया और सोशल मीडिया वर्कफ़्लो — सब एक ही जगह। यह शुरुआती इंटरैक्टिव डेमो है।</p><div class="actions"><button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">AI Chat आज़माएँ</button><button class="ghost" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})">6 AI Agents देखें</button></div></section>
+<div class="stats"><div class="stat"><strong>✦ 6</strong><span>AI Agent डेमो</span></div><div class="stat"><strong>∞</strong><span>क्रिएटिव संभावनाएँ</span></div><div class="stat"><strong>24/7</strong><span>आपका workspace</span></div></div>
+<section class="section"><div class="sectitle"><h2>AI टूल्स</h2><small>एक ही डैशबोर्ड में</small></div><div class="grid">
+<div class="card"><div class="ico">💬</div><h3>AI Chat</h3><p>सवाल पूछें, आइडिया लें और लिखने में मदद पाएँ।</p></div>
+<div class="card"><div class="ico">🖼️</div><h3>AI Photo Studio</h3><p>इमेज प्रॉम्प्ट और डिज़ाइन आइडिया तैयार करें।</p></div>
+<div class="card"><div class="ico">🎬</div><h3>AI Video Studio</h3><p>रील्स की स्क्रिप्ट और वीडियो कॉन्सेप्ट बनाएँ।</p></div>
+</div></section>
+<section class="section" id="agents"><div class="sectitle"><h2>आपके 6 AI Agents</h2><small>कंटेंट बनाने का वर्कफ़्लो</small></div><div class="grid">
+<div class="card"><span class="agentno">AGENT 01</span><div class="ico">🔎</div><h3>Research Agent</h3><p>टॉपिक और कंटेंट आइडिया व्यवस्थित करे।</p></div>
+<div class="card"><span class="agentno">AGENT 02</span><div class="ico">📈</div><h3>Trend Agent</h3><p>ट्रेंड रिसर्च के लिए चेकलिस्ट बनाए।</p></div>
+<div class="card"><span class="agentno">AGENT 03</span><div class="ico">✍️</div><h3>Script Agent</h3><p>रील्स स्क्रिप्ट, कैप्शन और हैशटैग लिखे।</p></div>
+<div class="card"><span class="agentno">AGENT 04</span><div class="ico">🎨</div><h3>Creative Agent</h3><p>फोटो और वीडियो के क्रिएटिव कॉन्सेप्ट दे।</p></div>
+<div class="card"><span class="agentno">AGENT 05</span><div class="ico">✅</div><h3>Review Agent</h3><p>पोस्ट की भाषा और गुणवत्ता जाँचे।</p></div>
+<div class="card"><span class="agentno">AGENT 06</span><div class="ico">📤</div><h3>Publish Agent</h3><p>पोस्टिंग के लिए कंटेंट तैयार करे।</p></div>
+</div></section>
+<section class="section" id="chat"><div class="sectitle"><h2>Noor AI Chat</h2><small>इंटरैक्टिव फ्रंटएंड डेमो</small></div><div class="layout">
+<div class="panel"><h3>✦ Noor से बात करें</h3><div class="messages" id="messages"><div class="msg">नमस्ते! Noor AI डेमो में आपका स्वागत है। कोई सवाल लिखें या नीचे एक सुझाव चुनें।</div></div><form class="send" id="form"><input id="prompt" placeholder="यहाँ अपना सवाल लिखें..." required><button>भेजें</button></form></div>
+<div class="panel"><h3>जल्दी शुरू करें</h3><div class="quick"><button data-prompt="मेरी Instagram Reel के लिए 5 आइडिया दो।">💡 Reel आइडिया</button><button data-prompt="एक छोटी प्रेरणादायक कैप्शन लिखो।">✍️ कैप्शन</button><button data-prompt="30 सेकंड की वीडियो स्क्रिप्ट बनाओ।">🎞️ स्क्रिप्ट</button><button data-prompt="मेरे पोस्ट के लिए हैशटैग सुझाओ।">#️⃣ हैशटैग</button></div><div class="notice">यह चैट अभी डेमो मोड में है। असली AI जवाब के लिए सुरक्षित सर्वर पर AI API जोड़ना ज़रूरी है।</div></div>
+</div></section>
+<section class="section"><div class="sectitle"><h2>Free और Premium</h2><small>प्लान का नमूना</small></div><div class="grid">
+<div class="card"><h3>Free</h3><div class="price">₹0</div><ul class="list"><li>डेमो AI workspace</li><li>सीमित चैट उपयोग (API जुड़ने पर)</li><li>कंटेंट आइडिया टूल्स</li></ul><button class="ghost" style="width:100%">Free प्लान</button></div>
+<div class="card"><h3>Premium</h3><div class="price">बाद में तय होगा</div><ul class="list"><li>अधिक AI उपयोग</li><li>फोटो/वीडियो सेवाओं का एक्सेस</li><li>एडवांस एजेंट वर्कफ़्लो</li></ul><button style="width:100%" onclick="alert('Premium भुगतान अभी चालू नहीं है। पहले सुरक्षित अकाउंट और पेमेंट सेटअप करना होगा।')">जल्द आ रहा है</button></div>
+<div class="card"><h3>आपका Admin</h3><div class="price">Owner</div><ul class="list"><li>डैशबोर्ड का नमूना</li><li>सेटअप और सेवाओं का नियंत्रण</li><li>यूज़र मैनेजमेंट बाद में</li></ul><button class="ghost" style="width:100%" id="adminOpen">Admin Demo खोलें</button></div>
+</div></section>
+<section class="section panel admin" id="admin"><div class="sectitle"><h2>Admin Dashboard — Demo</h2><small>सिर्फ इस डिवाइस पर दिखने वाला नमूना</small></div><div class="stats"><div class="stat"><strong>01</strong><span>Demo workspace</span></div><div class="stat"><strong>06</strong><span>Agent cards</span></div><div class="stat"><strong>OFF</strong><span>Live AI API</span></div></div><p class="muted">यह सुरक्षित लॉगिन वाला असली admin panel नहीं है। इसे सार्वजनिक करने से पहले authentication, database और server permissions जोड़ना होगा।</p></section>
+<div class="notice">महत्वपूर्ण: यह वेबसाइट अभी फ्रंटएंड प्रोटोटाइप है, लाइव AI सेवा नहीं। सार्वजनिक लॉन्च से पहले backend, AI API, सुरक्षित लॉगिन, database, hosting और (यदि भुगतान लेना हो) किसी वयस्क/कानूनी मालिक की मदद से payment setup करना होगा। API keys कभी वेबसाइट के HTML में न रखें।</div>
+</main><footer>© 2026 Noor AI · Built as a starter prototype</footer>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('prompt'),messages=document.getElementById('messages');
+function sendMessage(text){let u=document.createElement('div');u.className='msg me';u.textContent=text;messages.appendChild(u);let a=document.createElement('div');a.className='msg';a.textContent='आपका संदेश Noor AI डेमो में आ गया है। असली जवाब देने के लिए AI सर्वर कनेक्शन अभी जोड़ना बाकी है।';messages.appendChild(a);messages.scrollTop=messages.scrollHeight;}
+form.addEventListener('submit',e=>{e.preventDefault();let v=input.value.trim();if(v){sendMessage(v);input.value='';}});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{sendMessage(b.dataset.prompt);}));
+function toggleAdmin(){document.getElementById('admin').classList.toggle('show');}
+document.getElementById('adminBtn').addEventListener('click',toggleAdmin);document.getElementById('adminOpen').addEventListener('click',toggleAdmin);
+</script></body></html>
